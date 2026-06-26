@@ -4,6 +4,8 @@
 
 技术交底书是母文档。五件套草案应从母稿拆分，或者拆分后反向回写母稿，保证一致。
 
+复杂案件应同时维护 `patent_manifest.json`。母稿、五件套和正式附图中的术语、权利要求特征、图号、标号和支持位置，应能由 manifest 生成或反向校验。
+
 母稿建议章节：
 
 ```markdown
@@ -76,6 +78,7 @@ python scripts/assemble_patent_package.py --input 技术交底书.md --output-di
 
 ```bash
 python scripts/validate_cn_patent_package.py 输出目录 --json 输出目录/validation.json
+python scripts/validate_patent_manifest.py patent_manifest.json --package-dir 输出目录 --json 输出目录/manifest-validation.json
 ```
 
 ## 缺章处理
@@ -102,6 +105,7 @@ python scripts/validate_cn_patent_package.py 输出目录 --json 输出目录/va
 - `说明书附图.docx`
 - `说明书摘要.docx`
 - `摘要附图.docx`
+- `patent_manifest.json`
 - `提交前检查报告.md`
 
 对外交付前删除内部矩阵和检查摘要，或按用户要求保留为附件。

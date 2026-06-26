@@ -1,0 +1,100 @@
+{
+  "case_id": "sample-case",
+  "invention_title": "一种基于多源数据特征融合的目标状态识别方法及系统",
+  "terms": [
+    {
+      "id": "multi-source-sensor-data",
+      "name": "多源传感数据",
+      "aliases": [],
+      "forbidden_aliases": []
+    },
+    {
+      "id": "fusion-feature",
+      "name": "融合特征",
+      "aliases": [],
+      "forbidden_aliases": []
+    },
+    {
+      "id": "target-state",
+      "name": "目标状态",
+      "aliases": [],
+      "forbidden_aliases": []
+    },
+    {
+      "id": "data-acquisition-module",
+      "name": "数据获取模块",
+      "aliases": [],
+      "forbidden_aliases": []
+    },
+    {
+      "id": "state-recognition-module",
+      "name": "状态识别模块",
+      "aliases": [],
+      "forbidden_aliases": []
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim-1",
+      "number": 1,
+      "type": "method",
+      "features": [
+        {
+          "id": "c1-f1",
+          "text": "获取多源传感数据",
+          "terms": ["multi-source-sensor-data"],
+          "figures": ["图1"],
+          "support": ["说明书/具体实施方式"]
+        },
+        {
+          "id": "c1-f2",
+          "text": "基于融合特征确定目标状态",
+          "terms": ["fusion-feature", "target-state"],
+          "figures": ["图1"],
+          "support": ["说明书/具体实施方式"]
+        }
+      ]
+    },
+    {
+      "id": "claim-2",
+      "number": 2,
+      "type": "dependent-method",
+      "features": [
+        {
+          "id": "c2-f1",
+          "text": "基于状态约束对所述目标状态进行校正",
+          "terms": ["target-state"],
+          "figures": ["图1"],
+          "support": ["说明书/发明内容"]
+        }
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig-1",
+      "number": "图1",
+      "title": "系统结构示意图",
+      "type": "system",
+      "source": "figures/fig1.png",
+      "abstract_candidate": true,
+      "numerals": [
+        {
+          "label": "101",
+          "term": "data-acquisition-module",
+          "name": "数据获取模块",
+          "bbox": [0.10, 0.20, 0.22, 0.15],
+          "target": [0.21, 0.28]
+        },
+        {
+          "label": "102",
+          "term": "state-recognition-module",
+          "name": "状态识别模块",
+          "bbox": [0.60, 0.20, 0.22, 0.15],
+          "target": [0.71, 0.28]
+        }
+      ]
+    }
+  ],
+  "prior_art": []
+}

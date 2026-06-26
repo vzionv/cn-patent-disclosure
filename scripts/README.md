@@ -55,6 +55,7 @@ python scripts/assemble_patent_package.py --input 技术交底书.md --output-di
 
 ```bash
 python scripts/validate_cn_patent_package.py 输出目录 --json 输出目录/validation.json
+python scripts/validate_patent_manifest.py patent_manifest.json --package-dir 输出目录 --json 输出目录/manifest-validation.json
 ```
 
 检查内容包括：
@@ -67,6 +68,7 @@ python scripts/validate_cn_patent_package.py 输出目录 --json 输出目录/va
 - 摘要附图是否默认只有一张；
 - 附图是否存在彩色、灰度、阴影、渐变、截图等风险；
 - 文档中是否含有脚本名、技能名、内部流程、提示词或对话痕迹。
+- `patent_manifest.json` 中术语、权利要求特征、图号、标号、支持位置是否完整且与正文可对照。
 
 验证结果分为 `pass`、`warning`、`fail`。`fail` 不得作为提交级草案交付；`warning` 可交付但必须在检查报告中说明。
 
@@ -85,6 +87,7 @@ python scripts/validate_cn_patent_package.py 输出目录 --json 输出目录/va
 | `md_to_docx.py` | Markdown 转 DOCX | 文档生成 |
 | `assemble_patent_package.py` | 从母稿组装交底书和五件套 DOCX | 最终交付 |
 | `validate_cn_patent_package.py` | 对五件套和规范风险做自动检查 | 提交前自检 |
+| `validate_patent_manifest.py` | 检查结构化事实源、权利要求特征、附图标号和正文一致性 | 提交前自检 |
 | `iteration_dialog_log.py` | 记录每轮合并或纠错摘要 | 迭代修订 |
 
 ## Office 转 Markdown
@@ -213,6 +216,25 @@ python scripts/validate_cn_patent_package.py 输出目录
 ```
 
 建议在每次交付前运行。自动检查不能替代专利代理师审查，但能拦截常见低级错误：摘要超字、附图非黑白、文件缺失、权利要求编号异常、正文带内部痕迹等。
+
+## Manifest 一致性验证脚本
+
+```bash
+python scripts/validate_patent_manifest.py patent_manifest.json --text 技术交底书.md
+python scripts/validate_patent_manifest.py patent_manifest.json --package-dir 输出目录 --json 输出目录/manifest-validation.json
+```
+
+建议在生成正式附图、修改权利要求或拆分五件套后运行。它检查：
+
+- 术语 `id`、名称、禁用别名是否冲突；
+- 权利要求编号和特征支持位置是否完整；
+- 图号是否连续；
+- 标号是否重复、格式是否异常；
+- 标号名称是否与术语表一致；
+- 标号和名称是否能在正文或五件套文本中找到；
+- 相对坐标 `bbox`、`target` 是否落在 0 到 1 范围内。
+
+该脚本不读取图片内部文字；正式附图应由生成脚本或人工将标号来源固定为 manifest，并在导出后用本脚本校验正文对应关系。
 
 ## 迭代记录
 

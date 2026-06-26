@@ -11,6 +11,7 @@ description: 中文专利技术交底书与申请文件草案生成技能。用�
 
 - 先确认关键策略，再成稿。不得在保护主题、核心区别特征、权利要求布局或摘要附图选择不明确时直接定稿。
 - 以材料事实为边界。不得编造模块、算法、参数、实验结果、技术效果、应用场景或附图标号；合理扩展只能写为“可选实施方式”。
+- 对复杂案件维护 `patent_manifest.json`。用它统一术语、权利要求特征、附图清单、附图标号、说明书支持位置和查新结论；生成或修改附图、权利要求、五件套前先更新该文件。
 - 交底书是母稿。权利要求书、说明书、说明书摘要、说明书附图、摘要附图必须从母稿拆分或回写一致，不能并行生成互相矛盾的版本。
 - 对外交付文本不得出现技能名、脚本名、提示词、对话痕迹、内部自检表、工具失败记录或“由 AI 生成”等元信息。
 - 遇到影响保护范围、事实正确性或提交格式的疑问，先给出已提取结论和待确认选项，请用户确认；只有用户明确要求继续时，才带风险标记推进。
@@ -22,19 +23,20 @@ description: 中文专利技术交底书与申请文件草案生成技能。用�
 1. 新案件、材料转专利或访谈成稿：读 `references/workflow.md` 与 `references/material-intake.md`。
 2. 专利点提炼、发明点排序、保护主题选择：读 `references/patent-points.md`。
 3. 查新、现有技术、区别特征分析：读 `references/prior-art-search.md`。
-4. 大纲预览和确认：读 `references/disclosure-preview.md`。
-5. 正文成稿和母稿结构：读 `references/disclosure-builder.md` 与 `references/disclosure-template.md`。
-6. 权利要求策略和支持性检查：读 `references/claims-review.md`。
-7. 附图、摘要附图、VISIO/流程图/系统图处理：读 `references/diagram-style.md`。
-8. 摘要、附图、五件套格式等中国申请文件约束：读 `references/cn-filing-norms.md`。
-9. 提交前审查和质量分级：读 `references/disclosure-self-check.md`。
-10. 用户补充材料、合并修订或纠错：读 `references/iteration-and-correction.md`。
+4. 术语、权利要求特征、附图标号和支持位置统一：读 `references/patent-manifest.md`。
+5. 大纲预览和确认：读 `references/disclosure-preview.md`。
+6. 正文成稿和母稿结构：读 `references/disclosure-builder.md` 与 `references/disclosure-template.md`。
+7. 权利要求策略和支持性检查：读 `references/claims-review.md`。
+8. 附图、摘要附图、VISIO/流程图/系统图处理：读 `references/diagram-style.md`。
+9. 摘要、附图、五件套格式等中国申请文件约束：读 `references/cn-filing-norms.md`。
+10. 提交前审查和质量分级：读 `references/disclosure-self-check.md`。
+11. 用户补充材料、合并修订或纠错：读 `references/iteration-and-correction.md`。
 
 ## 强制确认门
 
 - Gate A：确认案件边界，包括发明名称、技术领域、拟保护对象、是否包含方法/系统/设备/介质、不可公开内容和材料清单。
-- Gate B：确认专利点和权利要求策略，包括核心区别特征、最接近现有技术、独立权利要求范围、从属层级和备选保护点。
-- Gate C：确认交底书大纲，包括章节结构、附图清单、摘要附图、实施例数量、是否拆分五件套。
+- Gate B：确认专利点和权利要求策略，包括核心区别特征、最接近现有技术、独立权利要求范围、从属层级、备选保护点和 `patent_manifest.json` 中的权利要求特征。
+- Gate C：确认交底书大纲，包括章节结构、附图清单、附图标号、摘要附图、实施例数量、是否拆分五件套。
 
 如用户要求快速推进，也要先给出上述三项的自动提取版并标明“未确认风险”，再继续。
 
@@ -43,6 +45,7 @@ description: 中文专利技术交底书与申请文件草案生成技能。用�
 默认输出：
 
 -  `技术交底书.docx`（优先）或`技术交底书.md` ：完整母稿；
+- `patent_manifest.json`：复杂案件的结构化事实源和一致性检查依据；
 - `提交前检查报告.md`：按 critical / important / minor 分级列出问题和修复建议。
 
 用户要求申请文件草案时，从母稿生成：
@@ -55,4 +58,4 @@ description: 中文专利技术交底书与申请文件草案生成技能。用�
 
 ## 脚本
 
-优先使用 `scripts/` 中的脚本完成可重复操作。读取 Office 材料时先转 Markdown；查新时优先用公布公告检索脚本；生成 Word 时使用 Markdown/DOCX 组装脚本；交付前运行五件套验证脚本。脚本细节见 `scripts/README.md`。
+优先使用 `scripts/` 中的脚本完成可重复操作。读取 Office 材料时先转 Markdown；查新时优先用公布公告检索脚本；生成 Word 时使用 Markdown/DOCX 组装脚本；交付前运行五件套验证脚本和 `patent_manifest.json` 一致性验证脚本。脚本细节见 `scripts/README.md`。
