@@ -1,0 +1,5 @@
+interface:
+  display_name: 中文专利交底书
+  short_description: 基于技术材料撰写中国发明专利交底书并拆分申请文件草案。
+  icon: file-text
+  primary_color: '#1f2937'

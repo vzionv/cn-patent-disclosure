@@ -1,0 +1,22 @@
+# Core DOCX generation and validation
+python-docx>=1.1.0
+Pillow>=10.0.0
+lxml>=4.9.0
+
+# Office material conversion
+mammoth>=1.6.0
+python-pptx>=0.6.21
+
+# Formula rendering
+matplotlib>=3.8.0
+
+# Optional parsing helpers
+beautifulsoup4>=4.12.0
+requests>=2.31.0
+
+# Test helper
+pytest>=8.0.0
+
+# CNIPA search is optional and heavier:
+# pip install -r scripts/requirements-cnipa.txt
+# python -m playwright install chromium
